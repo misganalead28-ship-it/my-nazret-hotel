@@ -13,7 +13,7 @@ header{border-bottom:1px solid var(--bd);padding-bottom:10px}header b{font:600 2
 .card{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{position:relative;background:linear-gradient(160deg,var(--cd),color-mix(in srgb,var(--ac) 12%,var(--cd)));border:1px solid var(--bd);border-radius:20px;padding:24px 8px;font:inherit;color:var(--tx);text-align:center;cursor:pointer;box-shadow:var(--sh);letter-spacing:.02em;transition:transform .12s,border-color .12s}.tile:active{transform:scale(.97);border-color:var(--ac)}
-.tile span{display:block;font-size:32px;margin-bottom:8px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}.tile em{position:absolute;top:6px;right:8px;background:var(--no);color:#fff;border-radius:99px;font-style:normal;font-size:14px;padding:0 8px}
+.tile em{position:absolute;top:6px;right:8px;background:var(--no);color:#fff;border-radius:99px;font-style:normal;font-size:14px;padding:0 8px}
 label{display:block;margin:10px 0 4px;color:var(--mu);font-size:15px}
 input,select{width:100%;height:50px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:0 12px}
 button{font:inherit;cursor:pointer}
@@ -24,6 +24,11 @@ button{font:inherit;cursor:pointer}
 .back{margin-bottom:10px}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:6px 4px;border-bottom:1px solid var(--bd);text-align:left}td.n,th.n{text-align:right}
 .logo{height:48px;width:auto;background:#fff;border-radius:10px;padding:3px 8px;box-shadow:var(--sh)}.lg{background:#fff;border-radius:16px;padding:10px;margin-bottom:10px;text-align:center}.lg img{width:78%;max-width:280px}
+.tile span{width:60px;height:60px;line-height:60px;border-radius:50%;margin:0 auto 10px;background:color-mix(in srgb,var(--ac) 14%,transparent);font-size:30px;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.stat{background:linear-gradient(160deg,var(--cd),color-mix(in srgb,var(--ac) 12%,var(--cd)));border:1px solid var(--bd);border-radius:16px;padding:14px 4px;text-align:center}.stat b{display:block;font-size:28px;color:var(--ac);font-family:"Playfair Display",serif}.stat span{font-size:13px;color:var(--mu)}
+.hero{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#000));color:#fff;border-radius:20px;padding:18px 18px;margin-bottom:14px;box-shadow:var(--sh)}.hero b{display:block;font:700 22px "Playfair Display","Noto Sans Ethiopic",serif}.hero small{opacity:.85}
+th{color:var(--mu);font-weight:600;font-size:13px}tr:nth-child(even) td{background:color-mix(in srgb,var(--ac) 5%,transparent)}td,th{padding:9px 6px!important}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}#app>*{animation:up .25s ease}
 .sc{overflow-x:auto}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tabs .sm.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:12px 20px;border-radius:12px;display:none;z-index:9}
 h2{margin:4px 0 0;font:600 22px "Playfair Display","Noto Sans Ethiopic",serif;color:var(--ac)}.big{font-size:26px;font-weight:700;color:var(--ac)}input:focus,select:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
@@ -84,7 +89,7 @@ case'issue':{const t=D.st[d.to];t[d.i]=(t[d.i]||0)+d.q;if(!d.lg)LOGSM('out',d.i,
 case'kreg':D.st.kit[d.i]=(D.st.kit[d.i]||0)+d.q;if(d.c){D.cost[d.i]=d.c;post('ዕቃ','ባለቤት ጥሬ',d.q*d.c,'ኪችን ግዥ '+d.i)}break;
 case'tkb':{D.tk=D.tk||[];const L=d.ids.map(n=>D.tk.find(x=>x.n==n)).filter(t=>t&&t.st=='b'),s=L.reduce((a,t)=>a+t.a,0);if(+cnt!=s)return'!ልዩነት '+f$(s-cnt)+' — አልተመሳከረም';L.forEach(t=>t.st='p');post('ካሸር ጥሬ','ሽያጭ',s,'የኪችን ትኬት '+L.length);break}
 case'void':{const t=(D.tk||[]).find(x=>x.n==d.n);if(!t||t.st=='v')return'!ትኬቱ ባልተዘጋ ቀን ብቻ ይሰረዛል';if(t.st=='p')post('ሽያጭ',t.s=='M'?'ባለቤት ጥሬ':'ካሸር ጥሬ',t.a,'VOID '+t.n);t.st='v';t.vr=d.why;break}
-case'emp':D.emp+=d.q||0;D.eb=Math.max(0,(D.eb||0)-(d.q||0)-(d.b||0));D.brk=(D.brk||0)+(d.b||0);D.cr=D.cr||{bar:0};D.cr.bar=Math.max(0,D.cr.bar-(d.c||0));break;
+case'emp':D.emp+=d.q||0;D.eb=Math.max(0,(D.eb||0)-(d.q||0)-(d.b||0));D.brk=(D.brk||0)+(d.b||0);D.cr=D.cr||{bar:0};D.cr.bar=Math.max(0,D.cr.bar-(d.c||0));D.ec=(D.ec||0)+(d.c||0);break;
 case'count':{const s=stk('store'),df=d.c-(s[d.i]||0),c=Math.abs(df)*(D.cost[d.i]||0);s[d.i]=d.c;if(df<0)post('የቆጠራ ኪሳራ','ዕቃ',c,d.i);else if(df>0)post('ዕቃ','የቆጠራ ኪሳራ',c,d.i);if(df)LOGSM(df<0?'out':'in',d.i,BU(d.i),Math.abs(df),D.cost[d.i]||0,Math.abs(df),'ቆጠራ');break}
 }return''}
 async function decide(id,ok){const el=document.getElementById('c'+id),cnt=el?el.value:0;let ac=0;
@@ -96,12 +101,12 @@ const MORE=['capital','price','lov','tvoid','reset'];
 const TILES={
 owner:[['inbox','📥','የመጡ'],['float','💵','ለካሸር መነሻ'],['purchase','📦','ለስቶር ዕቃ'],['staff','👥','ሠራተኞች'],['report','📊','ሪፖርት'],['stock','🏬','ስቶክ'],['capital','🏦','ካፒታል'],['tvoid','⛔','VOID'],['reset','🧹','የሙከራ ዳታ ማጽዳት'],['price','💲','ዋጋ ማስተካከያ'],['days','📅','የቀን ማህደር'],['lov','🗂️','ዝርዝሮች (LOV)']],
 cashier:[['inbox','📥','የመጡ'],['remit','➡️','ለባለቤት ማስተላለፍ'],['mt','🥩','የስጋ ቤት ትኬት ሂሳብ'],['tvoid','⛔','VOID ጠይቅ'],['petty','🧾','ጥቃቅን ወጪ'],['sheet','📋','ሰመሪ ሺት']],
-bar:[['inbox','📥','የመጡ'],['sales','💰','ሽያጭ ላክ'],['empties','🍾','ባዶ ጠርሙስ'],['bcount','🔢','ቀሪ ቆጠራ'],['loan','📒','ብድር ጠርሙስ'],['stock','🏬','የባር ስቶክ']],
-store:[['inbox','📥','የመጡ'],['issue','📤','ወጪ መስጠት'],['count','🔢','ቆጠራ'],['assets','🪑','ንብረት/ሳጥን'],['stock','🏬','ስቶክ']],
+bar:[['inbox','📥','የመጡ'],['sales','💰','ሽያጭ ላክ'],['empties','📦','ባዶ ጠርሙስ/ሳጥን'],['bcount','🔢','ቀሪ ቆጠራ'],['loan','📒','ብድር ጠርሙስ'],['stock','🏬','የባር ስቶክ']],
+store:[['inbox','📥','የመጡ'],['issue','📤','ወጪ መስጠት'],['count','🔢','ቆጠራ'],['ecr','📦','ባዶ ሳጥን'],['assets','🪑','ንብረት/ሳጥን'],['stock','🏬','ስቶክ']],
 kitchen:[['inbox','📥','የመጡ'],['tkn','🎫','ትኬት ቁረጥ'],['ticket','📤','ባላንስ ላክ'],['tvoid','⛔','VOID ጠይቅ'],['request','🙋','ስቶክ ጠይቅ'],['kreg','📝','ስቶክ መመዝገብ'],['stock','🏬','የኪችን ስቶክ']]};
-const TXT={float:'መነሻ ገንዘብ',remit:'የዕለት ገቢ',sales:'የባር ሽያጭ',ticket:'የኪችን ትኬት',purchase:'የስቶክ ግዥ',issue:'ዕቃ ወጪ',emp:'ባዶ ጠርሙስ',count:'የስቶክ ቆጠራ',req:'የስቶክ ጥያቄ',kreg:'የኪችን ስቶክ ምዝገባ',tkb:'የኪችን ትኬት ባላንስ',void:'⛔ VOID ጥያቄ'};
+const TXT={float:'መነሻ ገንዘብ',remit:'የዕለት ገቢ',sales:'የባር ሽያጭ',ticket:'የኪችን ትኬት',purchase:'የስቶክ ግዥ',issue:'ዕቃ ወጪ',emp:'ተመላሽ ሳጥን / ጠርሙስ',count:'የስቶክ ቆጠራ',req:'የስቶክ ጥያቄ',kreg:'የኪችን ስቶክ ምዝገባ',tkb:'የኪችን ትኬት ባላንስ',void:'⛔ VOID ጥያቄ'};
 const V={
-home(){const n=r=>D.pend.filter(p=>p.to==r).length;return`<div class="grid">`+(S.u.r=='owner'?TILES.owner.filter(t=>!MORE.includes(t[0])).concat([['more','⚙️','ተጨማሪ']]):TILES[S.u.r]).map(([v,i,l])=>`<button class="tile" onclick="go('${v}')"><span>${i}</span>${l}${v=='inbox'&&n(S.u.r)?`<em>${n(S.u.r)}</em>`:''}</button>`).join('')+`</div>`},
+home(){const n=r=>D.pend.filter(p=>p.to==r).length;return`<div class="hero"><b>ሰላም፣ ${e(S.u.n)}</b><small>${RN[S.u.r]} · ${T()}</small></div><div class="grid">`+(S.u.r=='owner'?TILES.owner.filter(t=>!MORE.includes(t[0])).concat([['more','⚙️','ተጨማሪ']]):TILES[S.u.r]).map(([v,i,l])=>`<button class="tile" onclick="go('${v}')"><span>${i}</span>${l}${v=='inbox'&&n(S.u.r)?`<em>${n(S.u.r)}</em>`:''}</button>`).join('')+`</div>`},
 inbox(){const L=D.pend.filter(p=>p.to==S.u.r);if(!L.length)return'<div class="card">ምንም የሚጠብቅ የለም ✓</div>';
 return L.map(p=>`<div class="card"><b>${TXT[p.type]}</b> — ከ${RN[p.from]}<div class="big">${e(p.tx)}</div>${(p.type=='ticket'||p.type=='tkb')?`<label>የተቆጠረ የኪችን ትኬት ድምር</label><input id="c${p.id}" type="number" inputmode="decimal">`:''}<div class="row"><button class="sm ok" onclick="decide(${p.id},1)">✓ አጽድቅ</button><button class="sm no" onclick="decide(${p.id},0)">✗ ውድቅ</button></div></div>`).join('')},
 float(){return form('መነሻ ገንዘብ ለካሸር',[['a','መጠን (ብር)','n']],v=>{send('cashier','float',{a:v.a},f$(v.a)+' ብር');return'ለካሸር ተልኳል'})},
@@ -139,10 +144,11 @@ sheet(){const td=D.jr.filter(j=>j.t==T()),s=a=>td.reduce((x,j)=>x+(j.cr==a?j.a:0
 return`<div class="card"><h2>ሰመሪ ሺት — ${T()}</h2>`+tb(['ዝርዝር','ብር'],[['የዛሬ ሽያጭ',s('ሽያጭ')],['የዛሬ ወጪ',-s('ወጪ')],['በካሸር ያለ ብር',bal('ካሸር ጥሬ')]])+`</div>`+((D.ms||[]).filter(x=>x.d==T()).length?`<div class="card"><h2>🥩 የዛሬ ስጋ ትኬት</h2>${MLS((D.ms||[]).filter(x=>x.d==T()))}</div>`:'')},
 sales(){return form('የዕለት ሽያጭ ወደ ካሸር',[['a','የሽያጭ ብር','n']],v=>{send('cashier','sales',{a:v.a},f$(v.a)+' ብር');return'ለካሸር ተልኳል'})},
 bcount(){return form('የባር ቀሪ ቆጠራ',[['i','ዕቃ','s',IT()],['r','አሁን የቀረ ብዛት','o']],v=>{const r=v.r===''?NaN:+v.r,b=stk('bar'),o=b[v.i]||0;if(isNaN(r))return'!ብዛት ይጻፉ';if(r>o)return'!ከነበረው ይበልጣል';b[v.i]=r;if(D.ret&&D.ret[v.i])D.eb=(D.eb||0)+(o-r);return(o-r)+' ተሽጧል'+(D.ret&&D.ret[v.i]?' — '+(o-r)+' ባዶ ይጠበቃል':'')})},
-empties(){return form('ባዶ ጠርሙስ እና ሳጥን ለስቶር',[['b','የተሰበረ ጠርሙስ (ካለ)','o'],['c','ሳጥን ብዛት','o']],v=>{const ex=EX(),b=+v.b||0,c=+v.c||0;if(b>ex)return'!የተሰበረው ከሚጠበቀው ይበልጣል';if(c>(D.cr?D.cr.bar||0:0))return'!ከያዙት ሳጥን ይበልጣል';const q=ex-b;if(!q&&!b&&!c)return'!የሚመለስ የለም';send('store','emp',{q,b,c},q+' ባዶ'+(b?' + '+b+' የተሰበረ':'')+(c?' + '+c+' ሳጥን':''));return'ለስቶር ተልኳል'},`<div class="card">ሲስተሙ የሚጠብቀው ባዶ ጠርሙስ፡ <span class="big">${EX()}</span></div>`)},
+empties(){return`<div class="card"><h2>📦 ባዶ ጠርሙስ / ሳጥን</h2>${CRB()}<small style="color:var(--mu)">ቢራ ከስቶር ሲረከቡ ሳጥኑ በራሱ ይመዘገባል።</small></div>`+form('ባዶ ሳጥን ለስቶር ማስረከቢያ',[['c','የሚመልሱት ባዶ ሳጥን','o'],['b','የተሰበረ ጠርሙስ (ካለ)','o']],v=>{const ex=EX(),b=+v.b||0,c=+v.c||0;if(b>ex)return'!የተሰበረው ከሚጠበቀው ይበልጣል';if(c>(D.cr?D.cr.bar||0:0))return'!ከያዙት ሳጥን ይበልጣል';const q=ex-b;if(!q&&!b&&!c)return'!የሚመለስ የለም';send('store','emp',{q,b,c},(c?c+' ሳጥን + ':'')+q+' ባዶ ጠርሙስ'+(b?' + '+b+' የተሰበረ':''));return'ለስቶር ተልኳል — ስቶር ሲቀበል ይመዘገባል'})},
+ecr(){return`<div class="card"><h2>📦 ባዶ ሳጥኖች</h2>${CRS()}</div>`+form('ባዶ ሳጥን ለአምራች መመለስ',[['n','ብዛት','n'],['w','ምክንያት (አማራጭ)','o']],v=>{if(v.n>(D.ec||0))return'!ከስቶር ባዶ ሳጥን ይበልጣል';D.ec=(D.ec||0)-v.n;return'ተመዝግቧል'})},
 issue(){return form('ለባር / ኪችን / ስጋ ቤት ወጪ',[['to','ለማን','s',['ባር','ኪችን','ስጋ ቤት']],['i','ዕቃ','s',IT()],['m','መለኪያ','s',UO(IT()[0]||'')],['q','ብዛት','n']],v=>{const f=GF(v.i,v.m);if(!f)return'!1 '+v.m+' = ? '+BU(v.i)+' አልተመዘገበም — በ«ስቶክ» ገጽ መለኪያውን ያስተካክሉ';const bq=v.q*f,s=stk('store');if((s[v.i]||0)<bq)return'!ስቶር ላይ በቂ የለም ('+f$(s[v.i]||0)+' '+BU(v.i)+')';const up=(D.cost[v.i]||0)*f;
 if(v.to=='ስጋ ቤት'){s[v.i]-=bq;D.st.meat=D.st.meat||{};D.st.meat[v.i]=(D.st.meat[v.i]||0)+bq;LOGSM('out',v.i,v.m,v.q,up,bq,'ስጋ ቤት');return'ወደ ስጋ ቤት ተመዝግቧል'}
-const bar=v.to=='ባር',c=bar&&v.m=='ሳጥን'?Math.floor(v.q):0;s[v.i]-=bq;LOGSM('out',v.i,v.m,v.q,up,bq,bar?'ባር':'ኪችን');send(bar?'bar':'kitchen','issue',{to:bar?'bar':'kit',i:v.i,q:bq,c,u:v.m,uq:v.q,up,lg:1},v.i+' × '+v.q+' '+v.m+(f!=1?' ('+f$(bq)+' '+BU(v.i)+')':'')+' = '+f$(v.q*up)+' ብር');return'ተልኳል — ተቀባይ ሲያጸድቅ ይመዘገባል'})},
+const bar=v.to=='ባር',cs=GFD(v.i,'ሳጥን')[0],c=bar?(v.m=='ሳጥን'?Math.floor(v.q):(D.ret&&D.ret[v.i]&&cs?Math.floor(bq/cs):0)):0;s[v.i]-=bq;LOGSM('out',v.i,v.m,v.q,up,bq,bar?'ባር':'ኪችን');send(bar?'bar':'kitchen','issue',{to:bar?'bar':'kit',i:v.i,q:bq,c,u:v.m,uq:v.q,up,lg:1},v.i+' × '+v.q+' '+v.m+(f!=1?' ('+f$(bq)+' '+BU(v.i)+')':'')+' = '+f$(v.q*up)+' ብር'+(c?' · '+c+' ሳጥን':''));return'ተልኳል — ተቀባይ ሲያጸድቅ ይመዘገባል'})},
 smv(){return'<div class="card"><h2>🧮 የስቶር እንቅስቃሴ</h2>'+(D.sm&&D.sm.length?SML(D.sm):'ምንም የለም')+'</div>'},
 count(){return form('የስቶክ ቆጠራ ለባለቤት',[['i','ዕቃ','s',IT()],['m','መለኪያ','s',UO(IT()[0]||'')],['c','የተቆጠረ ብዛት','n'],['f','መቀየሪያ (አማራጭ)','o']],v=>{const f=FACT(v.i,v.m,+v.f);if(!f)return'!1 '+v.m+' = ? '+BU(v.i)+' — መቀየሪያውን ይጻፉ';send('owner','count',{i:v.i,c:v.c*f,u:v.m,uq:v.c},v.i+': '+v.c+' '+v.m+(f!=1?' ('+f$(v.c*f)+' '+BU(v.i)+')':''));return'ለባለቤት ተልኳል'})},
 
@@ -156,7 +162,7 @@ tvoid(){const L=TK().filter(t=>t.st!='v');if(!L.length)return'<div class="card">
 assets(){const A=D.assets;return form('ቋሚ ንብረት / ሳጥን',[['n','ስም','t'],['t','ተግባር','s',['ጨምር','ቀንስ']],['q','ብዛት','n']],v=>{let a=A.find(x=>x.n==v.n);if(!a)A.push(a={n:v.n,q:0});a.q+=v.t=='ጨምር'?v.q:-v.q;D.assets=A.filter(x=>x.q>0)},A.length?`<div class="card">${tb(['ንብረት','ብዛት'],A.map(a=>[a.n,a.q]))}</div>`:'')},
 stock(){return(S.u.r=='store'||S.u.r=='owner')?stockS():V.stock0()},
 stock0(){const s=Object.entries(stk(S.u.r)).filter(x=>x[1]),h=S.u.r=='bar'?`<div class="card">ባዶ ጠርሙስ ወደ ስቶር የተላከ፡ ${D.emp}</div>`:'';
-return`${SC(S.u.r=='bar'?'የባር ስቶክ':S.u.r=='kitchen'?'የኪችን ስቶክ':'የስቶር ስቶክ',stk(S.u.r))}${S.u.r=='owner'?SC('የባር ስቶክ',D.st.bar)+SC('የኪችን ስቶክ',D.st.kit)+SC('የስጋ ቤት ስቶክ',D.st.meat||{}):''}`+(S.u.r=='store'?`<div class="card">ባዶ ጠርሙስ የተቀበልኩት፡ <b>${D.emp}</b></div>`:'')+(['bar','store','owner'].includes(S.u.r)?`<div class="card">📦 ባር ጋር ያሉ ሳጥኖች፡ <b class="big">${D.cr?D.cr.bar||0:0}</b></div>`:'')}
+return`${SC(S.u.r=='bar'?'የባር ስቶክ':S.u.r=='kitchen'?'የኪችን ስቶክ':'የስቶር ስቶክ',stk(S.u.r))}${S.u.r=='owner'?SC('የባር ስቶክ',D.st.bar)+SC('የኪችን ስቶክ',D.st.kit)+SC('የስጋ ቤት ስቶክ',D.st.meat||{}):''}`+(S.u.r=='store'?`<div class="card">ባዶ ጠርሙስ የተቀበልኩት፡ <b>${D.emp}</b></div>`:'')+(['bar','store','owner'].includes(S.u.r)?`<div class="card"><h2>📦 ሳጥኖች</h2>${CRX()}</div>`:'')}
 };
 function go(v){S.v=v;CF=[];render()}
 function render(){const A=$('#app');if(!READY){A.innerHTML='<div class="card"><div class="lg"><img src="'+LOGO+'" alt=""></div><p style="text-align:center">በመጫን ላይ…</p></div>';return}
@@ -175,6 +181,10 @@ const UO=i=>{const b=BU(i),o=CAT(i)=='drink'?(/አረቄ/.test(i)?['ጠርሙስ
 function FACT(i,u,g){const b=BU(i);if(u==b)return 1;D.conv=D.conv||{};D.conv[i]=D.conv[i]||{};if(g>0){D.conv[i][u]=g;return g}if(D.conv[i][u])return D.conv[i][u];if(b=='ኪሎ'&&u=='ግራም')return .001;if(b=='ግራም'&&u=='ኪሎ')return 1000;return 0}
 function LOGSM(k,i,u,q,p,bq,to){D.sm=D.sm||[];D.sm.push({d:T(),k,i,u,q,p,s:q*p,bq,bu:BU(i),to:to||''});D.tot=D.tot||{};const t=D.tot[i]=D.tot[i]||{in:0,out:0};t[k]+=bq}
 function GF(i,u){const b=BU(i);if(u==b)return 1;const c=D.conv&&D.conv[i]&&D.conv[i][u];if(c)return c;if(b=='ኪሎ'&&u=='ግራም')return .001;if(b=='ግራም'&&u=='ኪሎ')return 1000;return 0}
+const stat=(a,b)=>`<div class="stat"><b>${a}</b><span>${b}</span></div>`;
+function CRB(){const L=Object.values(D.loans||{}).reduce((a,b)=>a+b,0);return`<div class="stats">${stat(D.cr?D.cr.bar||0:0,'ባር ጋር ሳጥን')}${stat(EX(),'የሚጠበቅ ባዶ ጠርሙስ')}${stat(L,'ደንበኛ ጋር')}</div>`}
+function CRS(){const a=D.ec||0,b=D.cr?D.cr.bar||0:0;return`<div class="stats">${stat(a,'ስቶር ያሉ ባዶ ሳጥን')}${stat(b,'ባር ጋር ሳጥን')}${stat(a+b,'ጠቅላላ ሳጥን')}</div>`}
+function CRX(){return S.u.r=='bar'?CRB():CRS()}
 function GFD(i,u){const g=GF(i,u);if(g)return[g,0];if(u=='ሳጥን'&&CAT(i)=='drink'){if(/ቢራ/.test(i))return[20,1];if(/ኮላ|ፔፕሲ|ሚሪንዳ|ስፕራይት|ፋንታ|ለስላሳ/.test(i))return[24,1]}return[0,0]}
 function DU(i){const s=D.su&&D.su[i];if(s&&GF(i,s))return[s,GF(i,s),0];if(CAT(i)=='drink'){const[f,g]=GFD(i,'ሳጥን');if(f)return['ሳጥን',f,g]}return[BU(i),1,0]}
 function SROW(i,q){const[u,f,g]=DU(i),c=D.cost[i]||0;let qs;if(f>1){const w=Math.floor(q/f+1e-9),r=Math.round((q-w*f)*100)/100;qs=w+(r?'.'+r:'')}else qs=f$(q/f);return[i,u+(g?'*':''),qs,c*f,q*c]}
@@ -192,7 +202,7 @@ const rw=st.map(([i,q])=>{const r=SROW(i,q),cu=r[1].replace('*',''),ops=UO(i);if
 h+=`<div class="card"><h2>የስቶር ቀሪ ሂሳብ</h2>${st.length?`<div class="sc"><table><tr><th>ዕቃ</th><th>መለኪያ</th><th class="n">ብዛት</th><th class="n">የአንዱ ዋጋ</th><th class="n">ጠ/ዋጋ</th></tr>${rw}<tr><td><b>ጠቅላላ</b></td><td></td><td></td><td></td><td class="n"><b>${f$(TV(st))}</b></td></tr></table></div>`:'ባዶ ነው'}<small style="color:var(--mu)">መለኪያውን ከረድፉ ላይ ይቀይሩ — ወዲያውኑ ይዘምናል። ነጥብ፦ 8.5 = 8 ሳጥን + 5 ጠርሙስ · * = የሳጥን መጠን ግምት ነው</small></div>`;
 if(own)h+=SC('የባር ስቶክ',D.st.bar)+SC('የኪችን ስቶክ',D.st.kit)+SC('የስጋ ቤት ስቶክ',D.st.meat||{});
 else h+=`<div class="card">ባዶ ጠርሙስ የተቀበልኩት፡ <b>${D.emp}</b></div>`;
-return h+`<div class="card">📦 ባር ጋር ያሉ ሳጥኖች፡ <b class="big">${D.cr?D.cr.bar||0:0}</b></div>`}
+return h+`<div class="card"><h2>📦 ሳጥኖች</h2>${CRX()}</div>`}
 function SML(a){const r=a.map(x=>[(x.k=='in'?'➕ ':'➖ ')+x.i+(x.to?' → '+x.to:''),x.u,x.q,x.p,x.s]),t=k=>a.filter(x=>x.k==k).reduce((s,x)=>s+x.s,0);return tb(['ዕቃ','መለኪያ','ብዛት','ዋጋ','ድምር'],[...r,['ጠቅላላ ገባ','','','',t('in')],['ጠቅላላ ወጣ','','','',t('out')]])}
 document.addEventListener('change',ev=>{const t=ev.target;if(!t.id||!/^f\d+_i$/.test(t.id))return;const m=document.getElementById(t.id.replace(/_i$/,'_m'));if(m)m.innerHTML=UO(t.value).map(x=>`<option>${e(x)}</option>`).join('')});
 function mtSum(){let t=0;MT().forEach((m,i)=>{const q=+(document.getElementById('mq'+i)||{}).value||0,s=m.p*q;t+=s;const el=document.getElementById('ms'+i);if(el)el.textContent=f$(s)});const o=document.getElementById('mtot');if(o)o.textContent=f$(t);return t}
