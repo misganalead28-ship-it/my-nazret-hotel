@@ -70,7 +70,7 @@ const m=await atomic(()=>C.fn(v));if(m&&m[0]=='!')return toast(m.slice(1));if(S.
 const tb=(h,r)=>`<div class="sc"><table><tr>${h.map((x,i)=>`<th class="${i?'n':''}">${x}</th>`).join('')}</tr>${r.map(c=>`<tr>${c.map((x,i)=>`<td class="${i?'n':''}">${typeof x=='number'?f$(x):e(x)}</td>`).join('')}</tr>`).join('')}</table></div>`;
 const IT=()=>D.lov.items;
 const NK=s=>String(s).toLowerCase().replace(/\s+/g,'').replace(/ኪሎ/g,'ኪ').replace(/ኪ\.?ግ/g,'ኪ'),U=i=>(D.unit&&D.unit[i])||'',UN=()=>D.lov.units||[],MT=()=>{const m=new Map();(D.mt||[]).forEach(x=>{const k=NK(x.n),p=m.get(k);if(!p||(!p.p&&x.p))m.set(k,x)});return[...m.values()]},MASTER=()=>{const s=new Set(),o=[];[...IT(),...(D.mt||[]).map(m=>m.n)].forEach(n=>{const k=NK(n);if(!s.has(k)){s.add(k);o.push(n)}});return o},TK=()=>D.tk||[],EX=()=>Math.max(0,(D.eb||0)-Object.values(D.loans||{}).reduce((a,b)=>a+b,0));
-const SC=(t,o)=>{const s=Object.entries(o).filter(x=>x[1]);return`<div class="card"><h2>${t}</h2>`+(s.length?`<div class="big">ጠቅላላ ዋጋ፡ ${f$(TV(s))} ብር</div><div style="color:var(--mu)">በመሸጫ ዋጋ፡ ${f$(s.reduce((a,[n,q])=>a+q*(D.price[n]||0),0))} ብር</div>`+tb(['ዕቃ','ብዛት','ዋጋ','ድምር'],s.map(([n,q])=>[n,f$(q)+' '+U(n),D.cost[n]||0,q*(D.cost[n]||0)])):'ባዶ ነው')+'</div>'};
+const SC=(t,o)=>{const s=Object.entries(o).filter(x=>x[1]);return`<div class="card"><h2>${t}</h2>`+(s.length?`<div class="big">ጠቅላላ ዋጋ፡ ${f$(TV(s))} ብር</div><div style="color:var(--mu)">በመሸጫ ዋጋ፡ ${f$(s.reduce((a,[n,q])=>a+q*(D.price[n]||0),0))} ብር</div>`+tb(['ዕቃ','መለኪያ','ብዛት','የአንዱ ዋጋ','ጠ/ዋጋ'],s.map(([n,q])=>[n,BU(n),q,D.cost[n]||0,q*(D.cost[n]||0)])):'ባዶ ነው')+'</div>'};
 
 /* approvals */
 function apply(p,cnt){const d=p.d;switch(p.type){
@@ -169,14 +169,17 @@ catch(e){D={...cl(LAST),jr:J0,days:X0};return'!ስህተት፦ ኢንተርኔ�
 const DEFU=['ጠርሙስ','ኪሎ','ሊትር','ካርቶን','ሳጥን','ፍሬ','ግራም','ፓኬት'],UC={drink:['ጠርሙስ','ሳጥን'],raw:['ኪሎ','ግራም','ቁርጥ'],other:['ፍሬ','ካርቶን','ሊትር','ጥቅል']};
 const CAT=i=>/ቢራ|ወይን|ኮላ|ፔፕሲ|ሚሪንዳ|ስፕራይት|ፋንታ|ጂን|ቮድካ|ብራንዲ|አረቄ|ጠጅ|ጠላ|ውሃ|ውስኪ|ለስላሳ/.test(i)?'drink':/ስጋ|ዱለት|ክትፎ|ሽንኩርት|ቲማቲም|ዶሮ|ጥሬ|በርበሬ|ጎመን/.test(i)?'raw':'other';
 const BU=i=>(D.unit&&D.unit[i])||UC[CAT(i)][0];
-const UO=i=>{const b=BU(i),o=[b,...UC[CAT(i)].filter(x=>x!=b)];(D.lov.units||[]).forEach(x=>{if(!DEFU.includes(x)&&!o.includes(x))o.push(x)});return o};
+const UO=i=>{const b=BU(i),o=CAT(i)=='drink'?['ሳጥን',...[b,...UC.drink].filter((x,k,a)=>x!='ሳጥን'&&a.indexOf(x)==k)]:[b,...UC[CAT(i)].filter(x=>x!=b)];(D.lov.units||[]).forEach(x=>{if(!DEFU.includes(x)&&!o.includes(x))o.push(x)});return o};
 function FACT(i,u,g){const b=BU(i);if(u==b)return 1;D.conv=D.conv||{};D.conv[i]=D.conv[i]||{};if(g>0){D.conv[i][u]=g;return g}if(D.conv[i][u])return D.conv[i][u];if(b=='ኪሎ'&&u=='ግራም')return .001;if(b=='ግራም'&&u=='ኪሎ')return 1000;return 0}
 function LOGSM(k,i,u,q,p,bq,to){D.sm=D.sm||[];D.sm.push({d:T(),k,i,u,q,p,s:q*p,bq,bu:BU(i),to:to||''});D.tot=D.tot||{};const t=D.tot[i]=D.tot[i]||{in:0,out:0};t[k]+=bq}
+function GF(i,u){const b=BU(i);if(u==b)return 1;const c=D.conv&&D.conv[i]&&D.conv[i][u];if(c)return c;if(b=='ኪሎ'&&u=='ግራም')return .001;if(b=='ግራም'&&u=='ኪሎ')return 1000;return 0}
+function DU(i){const s=D.su&&D.su[i];if(s&&GF(i,s))return s;if(CAT(i)=='drink'&&GF(i,'ሳጥን'))return'ሳጥን';return BU(i)}
+function SROW(i,q){const u=DU(i),f=GF(i,u)||1,c=D.cost[i]||0;let qs;if(f>1){const w=Math.floor(q/f+1e-9),r=Math.round((q-w*f)*100)/100;qs=w+(r?' + '+r+' '+BU(i):'')}else qs=f$(q/f);return[i,u,qs,c*f,q*c]}
 function DISP(i,q){const f=D.conv&&D.conv[i]&&D.conv[i]['ሳጥን'];if(CAT(i)=='drink'&&f&&BU(i)=='ጠርሙስ'){const c=Math.floor(q/f+1e-9),r=Math.round((q-c*f)*100)/100;return(c?c+' ሳጥን':'')+(r?(c?' + ':'')+r+' ጠርሙስ':'')||'0'}return f$(q)+' '+BU(i)}
 function stockS(){const tab=S.st||'bal',own=S.u.r=='owner';let h=`<div class="tabs"><button class="sm ${tab=='bal'?'on':''}" onclick="S.st='bal';go('stock')">📦 ቀሪ ሂሳብ</button><button class="sm ${tab=='mv'?'on':''}" onclick="S.st='mv';go('stock')">🧮 እንቅስቃሴ</button></div>`;
 if(tab=='mv')return h+`<div class="card"><h2>የስቶር እንቅስቃሴ</h2>${D.sm&&D.sm.length?SML(D.sm):'ምንም የለም'}</div>`;
-const st=Object.entries(stk('store')).filter(x=>x[1]||(D.tot&&D.tot[x[0]])),rows=st.map(([i,q])=>{const t=(D.tot&&D.tot[i])||{in:0,out:0};return[i,DISP(i,q-t.in+t.out),DISP(i,t.in),DISP(i,t.out),DISP(i,q)]});
-h+=`<div class="card"><h2>የስቶር ቀሪ ሂሳብ</h2><div class="big">ጠቅላላ ዋጋ፡ ${f$(TV(st))} ብር</div><small style="color:var(--mu)">ቀድሞ + ገባ − ወጣ = ቀሪ</small>${rows.length?tb(['ዕቃ','ቀድሞ','ገባ','ወጣ','ቀሪ'],rows):'ባዶ ነው'}</div>`;
+const st=Object.entries(stk('store')).filter(x=>x[1]),rows=st.map(([i,q])=>SROW(i,q));
+h+=`<div class="card"><h2>የስቶር ቀሪ ሂሳብ</h2>${rows.length?tb(['ዕቃ','መለኪያ','ብዛት','የአንዱ ዋጋ','ጠ/ዋጋ'],[...rows,['ጠቅላላ','','','',TV(st)]]):'ባዶ ነው'}</div>`+form('የመለኪያ ማስተካከያ (ዕቃው በየትኛው መለኪያ ይታይ)',[['i','ዕቃ','s',IT()],['m','መለኪያ','s',UO(IT()[0]||'')],['f','መቀየሪያ፦ 1 መለኪያ = ? መሰረታዊ (አማራጭ)','o']],v=>{const f=FACT(v.i,v.m,+v.f);if(!f)return'!1 '+v.m+' = ? '+BU(v.i)+' — መቀየሪያውን ይጻፉ';D.su=D.su||{};D.su[v.i]=v.m;return'ተመዝግቧል — '+v.i+' በ'+v.m+' ይታያል'});
 if(own)h+=SC('የባር ስቶክ',D.st.bar)+SC('የኪችን ስቶክ',D.st.kit)+SC('የስጋ ቤት ስቶክ',D.st.meat||{});
 else h+=`<div class="card">ባዶ ጠርሙስ የተቀበልኩት፡ <b>${D.emp}</b></div>`;
 return h+`<div class="card">📦 ባር ጋር ያሉ ሳጥኖች፡ <b class="big">${D.cr?D.cr.bar||0:0}</b></div>`}
